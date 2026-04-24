@@ -6,7 +6,10 @@ export const es = {
     moto: 'Construyendo cosas que funcionan. Aprendiendo cosas que importan.',
     viewProjects: 'Ver proyectos',
     downloadCv: 'Descargar CV',
-    scroll: 'Desplaza para explorar'
+    scroll: 'Desplaza para explorar',
+    statProjects: 'Proyectos',
+    statYears: 'Años de código',
+    statTech: 'Tecnologías'
   },
   about: {
     title: 'Sobre Mí',
@@ -20,7 +23,17 @@ export const es = {
   projects: {
     title: 'Proyectos Clave',
     sabdiDesc: 'Un servicio de dibujo único adaptado específicamente para mascotas. Construido con un enfoque en una experiencia de usuario fluida e interacción creativa.',
-    launch: 'Ver Proyecto'
+    launch: 'Ver Proyecto',
+    viewSite: 'Ver Sitio',
+    privateSrc: 'Aplicación Privada',
+    municipalSection: 'Municipalidad de Córdoba',
+    municipalSubtitle: 'Aplicaciones gubernamentales para la ciudad de Córdoba, Argentina — sistemas de gestión, trámites y servicios ciudadanos a escala real.',
+    moviName: 'MOVI — Permisionarios',
+    moviDesc: 'Sistema de gestión de conductores, vehículos y titulares de aplicaciones de movilidad para la Provincia de Córdoba. Arquitectura de microservicios con FastAPI, RabbitMQ y PostgreSQL. Frontend en Quasar/Vue 3 con autenticación SSO (VeDi).',
+    midoctaName: 'MiDocta',
+    midoctaDesc: 'Plataforma digital de servicios municipales para vecinos de Córdoba. Frontend web en React y app móvil en React Native, con backend en .NET e integraciones a sistemas gubernamentales.',
+    actasName: 'Actas Municipales',
+    actasDesc: 'App móvil para uso administrativo de inspectores de la Ciudad de Córdoba. Permite labrar reclamos y actas en campo con modo offline completo y estandarización de datos.'
   },
   education: {
     title: 'Trayectoria Académica',
@@ -36,7 +49,9 @@ export const es = {
   contact: {
     title: '¿Listo para construir?',
     desc: 'Actualmente busco nuevas oportunidades para colaborar y crecer como desarrollador.',
-    sendMsg: 'Enviar mensaje'
+    sendMsg: 'Enviar mensaje',
+    waText: 'Hola Fran, tenés tiempo para una llamada?',
+    mailSubject: 'Contacto desde portfolio'
   }
 };
 

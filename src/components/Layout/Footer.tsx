@@ -13,7 +13,9 @@ export const Footer = () => {
         
         <div className="flex gap-12">
           <a
-            href="#"
+            href="https://github.com/fran8a"
+            target="_blank"
+            rel="noopener noreferrer"
             className="font-label text-xs tracking-widest uppercase hover:text-primary transition-colors"
           >
             GitHub
@@ -25,7 +27,9 @@ export const Footer = () => {
             LinkedIn
           </a>
           <a
-             href="#"
+             href="https://www.instagram.com/fran.8a/"
+             target="_blank"
+             rel="noopener noreferrer"
              className="font-label text-xs tracking-widest uppercase hover:text-primary transition-colors"
           >
             Instagram
