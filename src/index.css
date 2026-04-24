@@ -1,0 +1,130 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/forms";
+@plugin "@tailwindcss/container-queries";
+
+@theme {
+  --color-on-secondary-fixed-variant: #454747;
+  --color-background: #131313;
+  --color-on-primary: #003642;
+  --color-tertiary-fixed-dim: #ffba3d;
+  --color-on-surface-variant: #bbc9cf;
+  --color-on-secondary-fixed: #1a1c1c;
+  --color-on-secondary: #2f3131;
+  --color-surface-variant: #353534;
+  --color-primary: #a8e8ff;
+  --color-on-primary-container: #00586b;
+  --color-on-tertiary: #432c00;
+  --color-inverse-on-surface: #313030;
+  --color-surface-bright: #3a3939;
+  --color-primary-container: #00d4ff;
+  --color-surface-container-lowest: #0e0e0e;
+  --color-surface-container-high: #2a2a2a;
+  --color-on-tertiary-fixed: #281900;
+  --color-tertiary: #ffd9a1;
+  --color-inverse-surface: #e5e2e1;
+  --color-on-secondary-container: #b4b5b5;
+  --color-surface-container: #201f1f;
+  --color-surface-tint: #3cd7ff;
+  --color-surface: #131313;
+  --color-error: #ffb4ab;
+  --color-surface-container-low: #1c1b1b;
+  --color-secondary-fixed-dim: #c6c6c7;
+  --color-error-container: #93000a;
+  --color-on-tertiary-fixed-variant: #604100;
+  --color-secondary-container: #454747;
+  --color-on-surface: #e5e2e1;
+  --color-on-tertiary-container: #6c4900;
+  --color-on-primary-fixed: #001f27;
+  --color-on-background: #e5e2e1;
+  --color-on-error: #690005;
+  --color-on-primary-fixed-variant: #004e5f;
+  --color-outline: #859398;
+  --color-surface-container-highest: #353534;
+  --color-primary-fixed-dim: #3cd7ff;
+  --color-on-error-container: #ffdad6;
+  --color-tertiary-fixed: #ffdeae;
+  --color-outline-variant: #3c494e;
+  --color-surface-dim: #131313;
+  --color-secondary: #c6c6c7;
+  --color-inverse-primary: #00677e;
+  --color-primary-fixed: #b4ebff;
+  --color-tertiary-container: #feb528;
+  --color-secondary-fixed: #e2e2e2;
+
+  --font-headline: "Space Grotesk", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-label: "Space Grotesk", sans-serif;
+
+  --radius: 0.125rem;
+  --radius-lg: 0.25rem;
+  --radius-xl: 0.5rem;
+  --radius-full: 0.75rem;
+}
+
+@layer base {
+  .light {
+    --color-background: #fdfdfd;
+    --color-surface: #fdfdfd;
+    --color-surface-dim: #f0f0f0;
+    --color-surface-bright: #ffffff;
+    --color-surface-container-lowest: #ffffff;
+    --color-surface-container-low: #f5f5f5;
+    --color-surface-container: #ebebeb;
+    --color-surface-container-high: #e0e0e0;
+    --color-surface-container-highest: #d6d6d6;
+    
+    --color-on-surface: #1a1c1c;
+    --color-on-surface-variant: #4a4f52;
+    --color-outline: #727b7f;
+    --color-outline-variant: #c1c5c7;
+    
+    --color-primary: #006076;
+    --color-primary-container: #82d4eb;
+    --color-on-primary: #ffffff;
+    --color-on-primary-container: #001f28;
+    --color-on-primary-fixed: #001f2a;
+    
+    --color-inverse-surface: #2f3131;
+    --color-inverse-on-surface: #f1f1f1;
+    --color-inverse-primary: #a8e8ff;
+    
+    --color-secondary-container: #d9e4e8;
+    --color-on-secondary-container: #111d20;
+    
+    --color-error: #ba1a1a;
+  }
+
+  body {
+    scroll-behavior: smooth;
+    background-color: var(--color-background);
+    color: var(--color-on-surface);
+    font-family: var(--font-body);
+    overflow-x: hidden;
+  }
+}
+
+@layer components {
+  .glass-card {
+    background: rgba(28, 27, 27, 0.6);
+    backdrop-filter: blur(20px);
+    border-top: 1px solid rgba(60, 73, 78, 0.3);
+  }
+
+  .timeline-line {
+    background: linear-gradient(to bottom, var(--color-primary-container) 0%, var(--color-surface-container-low) 100%);
+  }
+
+  .scroll-progress {
+    height: 2px;
+    background: var(--color-primary-container);
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 100;
+  }
+
+  .particle-bg {
+    background-image: radial-gradient(var(--color-primary-container) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+}
