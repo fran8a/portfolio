@@ -26,7 +26,7 @@ export const Education = () => {
                 <span className="text-xs font-label uppercase tracking-widest opacity-50">
                   {t('education', 'avg')}
                 </span>
-                <span className="text-primary font-bold">8,08</span>
+                <span className="text-primary font-bold">{t('education', 'utnAverage')}</span>
               </div>
             </div>
 

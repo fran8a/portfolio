@@ -1,0 +1,565 @@
+{
+  "canvas": {
+    "width": 1312,
+    "height": 1199,
+    "dpi": 72
+  },
+  "origin": "top-left",
+  "axes": "x right; y down",
+  "coordinates": "Pixel edges on native canvas. Local pivot = canvas pivot minus crop X/Y.",
+  "renderOrder": "Ascending = back to front. null and neutralVisible=false are setup or pose assets.",
+  "anatomicalSides": true,
+  "validatedGazeDeltas": {
+    "left": [
+      -7,
+      0
+    ],
+    "right": [
+      7,
+      0
+    ],
+    "up": [
+      0,
+      -4
+    ],
+    "down": [
+      0,
+      4
+    ]
+  },
+  "assets": [
+    {
+      "name": "Torso_and_Shoulders",
+      "filename": "Torso_and_Shoulders.png",
+      "fullCanvas": "assets/full-canvas/Torso_and_Shoulders.png",
+      "optimized": "assets/optimized/Torso_and_Shoulders.png",
+      "x": 0,
+      "y": 792,
+      "width": 1312,
+      "height": 407,
+      "pivotCanvas": {
+        "x": 655,
+        "y": 962
+      },
+      "pivotLocal": {
+        "x": 655,
+        "y": 170
+      },
+      "renderOrder": 0,
+      "group": "Body",
+      "mask": null,
+      "neutralVisible": true,
+      "usage": "render"
+    },
+    {
+      "name": "Neck",
+      "filename": "Neck.png",
+      "fullCanvas": "assets/full-canvas/Neck.png",
+      "optimized": "assets/optimized/Neck.png",
+      "x": 443,
+      "y": 635,
+      "width": 429,
+      "height": 325,
+      "pivotCanvas": {
+        "x": 655,
+        "y": 845
+      },
+      "pivotLocal": {
+        "x": 212,
+        "y": 210
+      },
+      "renderOrder": 10,
+      "group": "Body",
+      "mask": null,
+      "neutralVisible": true,
+      "usage": "render"
+    },
+    {
+      "name": "Face_Base",
+      "filename": "Face_Base.png",
+      "fullCanvas": "assets/full-canvas/Face_Base.png",
+      "optimized": "assets/optimized/Face_Base.png",
+      "x": 398,
+      "y": 33,
+      "width": 509,
+      "height": 791,
+      "pivotCanvas": {
+        "x": 655,
+        "y": 786
+      },
+      "pivotLocal": {
+        "x": 257,
+        "y": 753
+      },
+      "renderOrder": 20,
+      "group": "Head",
+      "mask": null,
+      "neutralVisible": true,
+      "usage": "render"
+    },
+    {
+      "name": "Mouth_Neutral",
+      "filename": "Mouth_Neutral.png",
+      "fullCanvas": "assets/full-canvas/Mouth_Neutral.png",
+      "optimized": "assets/optimized/Mouth_Neutral.png",
+      "x": 494,
+      "y": 530,
+      "width": 323,
+      "height": 181,
+      "pivotCanvas": {
+        "x": 655,
+        "y": 616
+      },
+      "pivotLocal": {
+        "x": 161,
+        "y": 86
+      },
+      "renderOrder": 30,
+      "group": "Head/Mouth",
+      "mask": null,
+      "neutralVisible": true,
+      "usage": "render"
+    },
+    {
+      "name": "Smile_Reference",
+      "filename": "Smile_Reference.png",
+      "fullCanvas": "assets/full-canvas/Smile_Reference.png",
+      "optimized": "assets/optimized/Smile_Reference.png",
+      "x": 494,
+      "y": 530,
+      "width": 323,
+      "height": 181,
+      "pivotCanvas": {
+        "x": 655,
+        "y": 616
+      },
+      "pivotLocal": {
+        "x": 161,
+        "y": 86
+      },
+      "renderOrder": 31,
+      "group": "Head/Mouth",
+      "mask": null,
+      "neutralVisible": false,
+      "usage": "pose guide"
+    },
+    {
+      "name": "Sclera_Right",
+      "filename": "Sclera_Right.png",
+      "fullCanvas": "assets/full-canvas/Sclera_Right.png",
+      "optimized": "assets/optimized/Sclera_Right.png",
+      "x": 512,
+      "y": 407,
+      "width": 92,
+      "height": 24,
+      "pivotCanvas": {
+        "x": 550.5,
+        "y": 410.5
+      },
+      "pivotLocal": {
+        "x": 38.5,
+        "y": 3.5
+      },
+      "renderOrder": 40,
+      "group": "Head/Eye_Right",
+      "mask": null,
+      "neutralVisible": true,
+      "usage": "render"
+    },
+    {
+      "name": "Iris_Right",
+      "filename": "Iris_Right.png",
+      "fullCanvas": "assets/full-canvas/Iris_Right.png",
+      "optimized": "assets/optimized/Iris_Right.png",
+      "x": 530,
+      "y": 391,
+      "width": 42,
+      "height": 40,
+      "pivotCanvas": {
+        "x": 550.5,
+        "y": 410.5
+      },
+      "pivotLocal": {
+        "x": 20.5,
+        "y": 19.5
+      },
+      "renderOrder": 41,
+      "group": "Head/Eye_Right/Clipped",
+      "mask": "Eye_Mask_Right",
+      "neutralVisible": true,
+      "usage": "render"
+    },
+    {
+      "name": "Corneal_Highlights_Right",
+      "filename": "Corneal_Highlights_Right.png",
+      "fullCanvas": "assets/full-canvas/Corneal_Highlights_Right.png",
+      "optimized": "assets/optimized/Corneal_Highlights_Right.png",
+      "x": 546,
+      "y": 408,
+      "width": 16,
+      "height": 5,
+      "pivotCanvas": {
+        "x": 550.5,
+        "y": 410.5
+      },
+      "pivotLocal": {
+        "x": 4.5,
+        "y": 2.5
+      },
+      "renderOrder": 42,
+      "group": "Head/Eye_Right/Clipped",
+      "mask": "Eye_Mask_Right",
+      "neutralVisible": true,
+      "usage": "render"
+    },
+    {
+      "name": "Upper_Eyelid_Open_Right",
+      "filename": "Upper_Eyelid_Open_Right.png",
+      "fullCanvas": "assets/full-canvas/Upper_Eyelid_Open_Right.png",
+      "optimized": "assets/optimized/Upper_Eyelid_Open_Right.png",
+      "x": 486,
+      "y": 387,
+      "width": 144,
+      "height": 36,
+      "pivotCanvas": {
+        "x": 550.5,
+        "y": 410.5
+      },
+      "pivotLocal": {
+        "x": 64.5,
+        "y": 23.5
+      },
+      "renderOrder": 43,
+      "group": "Head/Eye_Right",
+      "mask": null,
+      "neutralVisible": false,
+      "usage": "mesh surface from open pose"
+    },
+    {
+      "name": "Lower_Eyelid_Open_Right",
+      "filename": "Lower_Eyelid_Open_Right.png",
+      "fullCanvas": "assets/full-canvas/Lower_Eyelid_Open_Right.png",
+      "optimized": "assets/optimized/Lower_Eyelid_Open_Right.png",
+      "x": 486,
+      "y": 420,
+      "width": 144,
+      "height": 30,
+      "pivotCanvas": {
+        "x": 550.5,
+        "y": 410.5
+      },
+      "pivotLocal": {
+        "x": 64.5,
+        "y": -9.5
+      },
+      "renderOrder": 43,
+      "group": "Head/Eye_Right",
+      "mask": null,
+      "neutralVisible": false,
+      "usage": "mesh surface from open pose"
+    },
+    {
+      "name": "Upper_Eyelid_Half_Right",
+      "filename": "Upper_Eyelid_Half_Right.png",
+      "fullCanvas": "assets/full-canvas/Upper_Eyelid_Half_Right.png",
+      "optimized": "assets/optimized/Upper_Eyelid_Half_Right.png",
+      "x": 486,
+      "y": 387,
+      "width": 144,
+      "height": 36,
+      "pivotCanvas": {
+        "x": 550.5,
+        "y": 410.5
+      },
+      "pivotLocal": {
+        "x": 64.5,
+        "y": 23.5
+      },
+      "renderOrder": 44,
+      "group": "Head/Eye_Right",
+      "mask": null,
+      "neutralVisible": false,
+      "usage": "partial closure pose guide"
+    },
+    {
+      "name": "Eyelids_Closed_Right",
+      "filename": "Eyelids_Closed_Right.png",
+      "fullCanvas": "assets/full-canvas/Eyelids_Closed_Right.png",
+      "optimized": "assets/optimized/Eyelids_Closed_Right.png",
+      "x": 486,
+      "y": 387,
+      "width": 144,
+      "height": 69,
+      "pivotCanvas": {
+        "x": 550.5,
+        "y": 410.5
+      },
+      "pivotLocal": {
+        "x": 64.5,
+        "y": 23.5
+      },
+      "renderOrder": 45,
+      "group": "Head/Eye_Right",
+      "mask": null,
+      "neutralVisible": false,
+      "usage": "aligned closed pose guide"
+    },
+    {
+      "name": "Sclera_Left",
+      "filename": "Sclera_Left.png",
+      "fullCanvas": "assets/full-canvas/Sclera_Left.png",
+      "optimized": "assets/optimized/Sclera_Left.png",
+      "x": 701,
+      "y": 407,
+      "width": 91,
+      "height": 24,
+      "pivotCanvas": {
+        "x": 749.7,
+        "y": 410.3
+      },
+      "pivotLocal": {
+        "x": 48.7,
+        "y": 3.3
+      },
+      "renderOrder": 60,
+      "group": "Head/Eye_Left",
+      "mask": null,
+      "neutralVisible": true,
+      "usage": "render"
+    },
+    {
+      "name": "Iris_Left",
+      "filename": "Iris_Left.png",
+      "fullCanvas": "assets/full-canvas/Iris_Left.png",
+      "optimized": "assets/optimized/Iris_Left.png",
+      "x": 729,
+      "y": 391,
+      "width": 42,
+      "height": 40,
+      "pivotCanvas": {
+        "x": 749.7,
+        "y": 410.3
+      },
+      "pivotLocal": {
+        "x": 20.7,
+        "y": 19.3
+      },
+      "renderOrder": 61,
+      "group": "Head/Eye_Left/Clipped",
+      "mask": "Eye_Mask_Left",
+      "neutralVisible": true,
+      "usage": "render"
+    },
+    {
+      "name": "Corneal_Highlights_Left",
+      "filename": "Corneal_Highlights_Left.png",
+      "fullCanvas": "assets/full-canvas/Corneal_Highlights_Left.png",
+      "optimized": "assets/optimized/Corneal_Highlights_Left.png",
+      "x": 747,
+      "y": 408,
+      "width": 13,
+      "height": 5,
+      "pivotCanvas": {
+        "x": 749.7,
+        "y": 410.3
+      },
+      "pivotLocal": {
+        "x": 2.7,
+        "y": 2.3
+      },
+      "renderOrder": 62,
+      "group": "Head/Eye_Left/Clipped",
+      "mask": "Eye_Mask_Left",
+      "neutralVisible": true,
+      "usage": "render"
+    },
+    {
+      "name": "Upper_Eyelid_Open_Left",
+      "filename": "Upper_Eyelid_Open_Left.png",
+      "fullCanvas": "assets/full-canvas/Upper_Eyelid_Open_Left.png",
+      "optimized": "assets/optimized/Upper_Eyelid_Open_Left.png",
+      "x": 674,
+      "y": 387,
+      "width": 145,
+      "height": 35,
+      "pivotCanvas": {
+        "x": 749.7,
+        "y": 410.3
+      },
+      "pivotLocal": {
+        "x": 75.7,
+        "y": 23.3
+      },
+      "renderOrder": 63,
+      "group": "Head/Eye_Left",
+      "mask": null,
+      "neutralVisible": false,
+      "usage": "mesh surface from open pose"
+    },
+    {
+      "name": "Lower_Eyelid_Open_Left",
+      "filename": "Lower_Eyelid_Open_Left.png",
+      "fullCanvas": "assets/full-canvas/Lower_Eyelid_Open_Left.png",
+      "optimized": "assets/optimized/Lower_Eyelid_Open_Left.png",
+      "x": 674,
+      "y": 420,
+      "width": 145,
+      "height": 31,
+      "pivotCanvas": {
+        "x": 749.7,
+        "y": 410.3
+      },
+      "pivotLocal": {
+        "x": 75.7,
+        "y": -9.7
+      },
+      "renderOrder": 63,
+      "group": "Head/Eye_Left",
+      "mask": null,
+      "neutralVisible": false,
+      "usage": "mesh surface from open pose"
+    },
+    {
+      "name": "Upper_Eyelid_Half_Left",
+      "filename": "Upper_Eyelid_Half_Left.png",
+      "fullCanvas": "assets/full-canvas/Upper_Eyelid_Half_Left.png",
+      "optimized": "assets/optimized/Upper_Eyelid_Half_Left.png",
+      "x": 674,
+      "y": 387,
+      "width": 145,
+      "height": 35,
+      "pivotCanvas": {
+        "x": 749.7,
+        "y": 410.3
+      },
+      "pivotLocal": {
+        "x": 75.7,
+        "y": 23.3
+      },
+      "renderOrder": 64,
+      "group": "Head/Eye_Left",
+      "mask": null,
+      "neutralVisible": false,
+      "usage": "partial closure pose guide"
+    },
+    {
+      "name": "Eyelids_Closed_Left",
+      "filename": "Eyelids_Closed_Left.png",
+      "fullCanvas": "assets/full-canvas/Eyelids_Closed_Left.png",
+      "optimized": "assets/optimized/Eyelids_Closed_Left.png",
+      "x": 674,
+      "y": 387,
+      "width": 145,
+      "height": 69,
+      "pivotCanvas": {
+        "x": 749.7,
+        "y": 410.3
+      },
+      "pivotLocal": {
+        "x": 75.7,
+        "y": 23.3
+      },
+      "renderOrder": 65,
+      "group": "Head/Eye_Left",
+      "mask": null,
+      "neutralVisible": false,
+      "usage": "aligned closed pose guide"
+    },
+    {
+      "name": "Eyebrow_Right",
+      "filename": "Eyebrow_Right.png",
+      "fullCanvas": "assets/full-canvas/Eyebrow_Right.png",
+      "optimized": "assets/optimized/Eyebrow_Right.png",
+      "x": 453,
+      "y": 345,
+      "width": 174,
+      "height": 58,
+      "pivotCanvas": {
+        "x": 550.5,
+        "y": 410.5
+      },
+      "pivotLocal": {
+        "x": 97.5,
+        "y": 65.5
+      },
+      "renderOrder": 74,
+      "group": "Head",
+      "mask": null,
+      "neutralVisible": true,
+      "usage": "render"
+    },
+    {
+      "name": "Eyebrow_Left",
+      "filename": "Eyebrow_Left.png",
+      "fullCanvas": "assets/full-canvas/Eyebrow_Left.png",
+      "optimized": "assets/optimized/Eyebrow_Left.png",
+      "x": 677,
+      "y": 342,
+      "width": 178,
+      "height": 63,
+      "pivotCanvas": {
+        "x": 749.7,
+        "y": 410.3
+      },
+      "pivotLocal": {
+        "x": 72.7,
+        "y": 68.3
+      },
+      "renderOrder": 94,
+      "group": "Head",
+      "mask": null,
+      "neutralVisible": true,
+      "usage": "render"
+    },
+    {
+      "name": "Eye_Mask_Right",
+      "filename": "Eye_Mask_Right.png",
+      "fullCanvas": "assets/full-canvas/Eye_Mask_Right.png",
+      "optimized": "assets/optimized/Eye_Mask_Right.png",
+      "x": 512,
+      "y": 407,
+      "width": 92,
+      "height": 23,
+      "pivotCanvas": {
+        "x": 550.5,
+        "y": 410.5
+      },
+      "pivotLocal": {
+        "x": 38.5,
+        "y": 3.5
+      },
+      "renderOrder": null,
+      "group": "Head/Eye_Right",
+      "mask": null,
+      "neutralVisible": false,
+      "usage": "vector clipping guide",
+      "svg": "assets/masks/Eye_Mask_Right.svg",
+      "maskPng": "assets/masks/Eye_Mask_Right.png"
+    },
+    {
+      "name": "Eye_Mask_Left",
+      "filename": "Eye_Mask_Left.png",
+      "fullCanvas": "assets/full-canvas/Eye_Mask_Left.png",
+      "optimized": "assets/optimized/Eye_Mask_Left.png",
+      "x": 701,
+      "y": 407,
+      "width": 91,
+      "height": 23,
+      "pivotCanvas": {
+        "x": 749.7,
+        "y": 410.3
+      },
+      "pivotLocal": {
+        "x": 48.7,
+        "y": 3.3
+      },
+      "renderOrder": null,
+      "group": "Head/Eye_Left",
+      "mask": null,
+      "neutralVisible": false,
+      "usage": "vector clipping guide",
+      "svg": "assets/masks/Eye_Mask_Left.svg",
+      "maskPng": "assets/masks/Eye_Mask_Left.png"
+    }
+  ]
+}

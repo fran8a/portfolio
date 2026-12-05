@@ -1,0 +1,374 @@
+.trajectory-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+}
+
+.trajectory-card {
+  min-width: 0;
+  padding: clamp(1rem, 2.4vw, 2rem);
+  color: var(--color-on-surface-variant);
+  font-size: 0.875rem;
+  line-height: var(--body-leading);
+}
+
+.trajectory-card:focus-within {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+
+.trajectory-card h3,
+.trajectory-card h4,
+.trajectory-languages dt {
+  color: var(--color-on-surface);
+  font-family: var(--font-headline);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.trajectory-card h3 {
+  display: flex;
+  align-items: center;
+  column-gap: 0.55rem;
+  margin-bottom: 1rem;
+  font-size: 1.25rem;
+  letter-spacing: -0.025em;
+}
+
+.trajectory-card--experience {
+  background: linear-gradient(115deg, color-mix(in srgb, var(--color-primary) 5%, transparent), transparent 65%),
+    var(--card-fill);
+}
+
+.trajectory-card--experience .trajectory-card-title {
+  color: var(--color-primary);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.trajectory-employer {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: 0.8rem 1rem;
+}
+
+.trajectory-employer-brand {
+  display: grid;
+  width: 2.625rem;
+  aspect-ratio: 1;
+  place-items: center;
+  border-radius: 0.625rem;
+  border: 1px solid var(--card-border);
+  background: color-mix(in srgb, var(--color-primary) 9%, transparent);
+  color: var(--color-primary);
+}
+
+.trajectory-employer-brand img {
+  width: 72%;
+  height: 72%;
+  object-fit: contain;
+}
+
+.trajectory-employer-info h4 {
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  letter-spacing: -0.04em;
+}
+
+.trajectory-employer-info .trajectory-role {
+  margin-top: 0.3rem;
+  color: var(--color-on-surface);
+  font-weight: 600;
+}
+
+.trajectory-tenure {
+  grid-column: 1 / -1;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  color: var(--color-primary);
+  font-family: var(--font-label);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.trajectory-tenure[data-current="true"]::before {
+  display: inline-block;
+  width: 0.375rem;
+  height: 0.375rem;
+  border-radius: 50%;
+  background: var(--color-primary);
+  content: "";
+}
+
+.trajectory-summary {
+  max-width: 65ch;
+  margin-top: 1rem;
+  font-size: 0.9375rem;
+}
+
+.trajectory-topics {
+  display: grid;
+  gap: 1rem;
+}
+
+.trajectory-topics li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.65rem;
+}
+
+.trajectory-topics svg,
+.trajectory-card-title svg {
+  margin-top: 0.1rem;
+  color: var(--color-primary);
+}
+
+.trajectory-topics h4,
+.trajectory-languages dt {
+  font-size: 1rem;
+}
+
+.trajectory-topics p {
+  margin-top: 0.25rem;
+}
+
+.trajectory-work-areas,
+.trajectory-related {
+  margin-top: 1.125rem;
+  border-top: 1px solid var(--card-border);
+  padding-top: 1.125rem;
+}
+
+.trajectory-related,
+.trajectory-related ul {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 0.625rem;
+}
+
+.trajectory-related {
+  column-gap: 1rem;
+}
+
+.trajectory-related p,
+.trajectory-stack h4,
+.trajectory-period {
+  color: var(--color-primary);
+  font-family: var(--font-label);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.trajectory-related a {
+  display: inline-flex;
+  min-height: var(--target-size);
+  align-items: center;
+  gap: 0.35rem;
+  border: 1px solid transparent;
+  border-radius: 0.375rem;
+  padding-inline: 0.5rem;
+  color: var(--color-on-surface);
+  text-decoration: underline;
+  text-decoration-color: var(--color-outline);
+  text-underline-offset: 0.22em;
+}
+
+.trajectory-related a:hover,
+.trajectory-related a:focus-visible {
+  color: var(--color-primary);
+  text-decoration-color: currentColor;
+}
+
+.trajectory-related a:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.trajectory-timeline {
+  --timeline-inset: 1.125rem;
+}
+
+.trajectory-timeline li {
+  position: relative;
+  padding-inline-start: var(--timeline-inset);
+}
+
+.trajectory-timeline li + li {
+  margin-top: 1.25rem;
+}
+
+.trajectory-timeline li::before,
+.trajectory-timeline li:not(:last-child)::after {
+  position: absolute;
+  inset-inline-start: 0.25rem;
+  top: 0.62rem;
+  content: "";
+}
+
+.trajectory-timeline li::before {
+  z-index: 1;
+  width: 0.375rem;
+  height: 0.375rem;
+  border-radius: 50%;
+  background: var(--color-outline);
+  transform: translate(-50%, -50%);
+}
+
+.trajectory-timeline li[data-primary="true"]::before {
+  width: 0.5rem;
+  height: 0.5rem;
+  background: var(--color-primary);
+}
+
+.trajectory-timeline li:not(:last-child)::after {
+  bottom: -1.87rem;
+  width: 1px;
+  background: var(--color-outline-variant);
+  transform-origin: top;
+}
+
+.trajectory-timeline h4 {
+  margin-top: 0.35rem;
+  font-size: 1rem;
+}
+
+.trajectory-timeline li[data-primary="true"] h4 {
+  font-size: 1.1875rem;
+}
+
+.trajectory-timeline .trajectory-institution {
+  margin: 0.25rem 0 0.5rem;
+  color: var(--color-on-surface);
+}
+
+.trajectory-school-logo {
+  width: 2rem;
+  height: 2rem;
+  margin-top: 0.35rem;
+  object-fit: contain;
+}
+
+.trajectory-average {
+  margin-top: 0.4rem;
+  font-size: 0.8125rem;
+}
+
+.trajectory-average strong {
+  color: var(--color-on-surface);
+}
+
+.trajectory-stack > div + div,
+.trajectory-languages > div + div {
+  margin-top: 0.75rem;
+  border-top: 1px solid var(--card-border);
+  padding-top: 0.75rem;
+}
+
+.trajectory-stack h4 {
+  color: var(--color-primary);
+  font-size: 0.8125rem;
+}
+
+.trajectory-stack ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.625rem 0.5rem;
+  margin-top: 0.625rem;
+}
+
+.trajectory-stack li {
+  display: flex;
+  width: 4.25rem;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  color: var(--color-on-surface);
+  font-size: 0.75rem;
+  line-height: 1.3;
+  text-align: center;
+}
+
+.trajectory-brand-icon {
+  display: grid;
+  width: 2.125rem;
+  height: 2.125rem;
+  flex: none;
+  place-items: center;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--color-primary) 8%, transparent);
+}
+
+.trajectory-brand-icon svg {
+  width: 1.45rem;
+  height: 1.45rem;
+}
+
+.trajectory-languages > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.25rem 0.5rem;
+}
+
+.trajectory-languages dd {
+  grid-column: 1 / -1;
+}
+
+.trajectory-languages .trajectory-language-level {
+  grid-column: 2;
+  color: var(--color-primary);
+  font-family: var(--font-label);
+  font-weight: 600;
+}
+
+@media (min-width: 40rem) {
+  .trajectory-employer {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+
+  .trajectory-employer-brand {
+    width: 3.125rem;
+  }
+
+  .trajectory-tenure {
+    grid-column: auto;
+    margin-top: 0.35rem;
+  }
+}
+
+@media (min-width: 48rem) {
+  .trajectory-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+
+  .trajectory-card--experience {
+    grid-column: 1 / -1;
+  }
+
+  .trajectory-work-areas {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  .trajectory-grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+
+  .trajectory-card--education { grid-column: span 5; }
+  .trajectory-card--stack { grid-column: span 7; }
+  .trajectory-card--focus { grid-column: span 8; }
+  .trajectory-card--languages { grid-column: span 4; }
+}
+
+@media (min-width: 58rem) {
+  .trajectory-focus-areas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

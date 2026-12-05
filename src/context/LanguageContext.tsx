@@ -1,4 +1,5 @@
-import React, { createContext, useContext, useState } from 'react';
+/* eslint-disable react-refresh/only-export-components */
+import React, { createContext, useContext, useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
 import { es } from '../i18n/es';
 import type { Translations } from '../i18n/es';
@@ -15,7 +16,11 @@ interface LanguageContextProps {
 const LanguageContext = createContext<LanguageContextProps | undefined>(undefined);
 
 export const LanguageProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
-  const [language, setLanguage] = useState<Language>('es'); // Default spanish
+  const [language, setLanguage] = useState<Language>('es');
+
+  useEffect(() => {
+    document.documentElement.lang = language;
+  }, [language]);
 
   const toggleLanguage = () => {
     setLanguage((prev) => (prev === 'es' ? 'en' : 'es'));
@@ -24,11 +29,12 @@ export const LanguageProvider: React.FC<{ children: ReactNode }> = ({ children }
   const t = (section: keyof Translations, key?: string) => {
     const dictionary = language === 'es' ? es : en;
     const translationSection = dictionary[section];
-    
+
     if (key && typeof translationSection === 'object') {
-       return (translationSection as any)[key] || `${section}.${key}`;
+      const record = translationSection as Record<string, string>;
+      return record[key] || `${section}.${key}`;
     }
-    
+
     return String(translationSection) || section;
   };
 

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/viewer.mjs"></script>
+  <title>Retrato 3D · prueba de giro</title>
+</head>
+<body>
+  <main class="viewer">
+    <header>
+      <h1>Retrato 3D</h1>
+      <span id="status" role="status">Cargando modelo</span>
+    </header>
+    <div id="stage">
+      <canvas id="portrait" role="img" aria-label="Retrato texturizado sobre una cabeza tridimensional"></canvas>
+    </div>
+    <fieldset id="controls" disabled>
+      <div class="range-header">
+        <label for="yaw">Giro horizontal</label>
+        <output id="value" for="yaw">0°</output>
+      </div>
+      <input type="range" min="-15" max="15" step="0.1" value="0" id="yaw">
+      <div class="stops" aria-hidden="true"><span>−15°</span><span>0°</span><span>+15°</span></div>
+      <div class="options">
+        <button type="button" id="reset">Centrar</button>
+        <label class="wire"><input id="wire" type="checkbox"> Ver malla</label>
+        <label class="background">Fondo <select id="tone"><option value="dark">Oscuro</option><option value="light">Claro</option></select></label>
+      </div>
+    </fieldset>
+  </main>
+</body>
+</html>

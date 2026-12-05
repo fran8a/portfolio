@@ -1,0 +1,20 @@
+{
+  "neutral": {
+    "hair": {"crown":[653,44],"rightOuter":[405,267],"leftOuter":[898,265],"rightTemple":[451,420],"leftTemple":[855,431],"fringeCenter":[664,310]},
+    "earRight": {"top":[420,416],"outer":[406,474],"lobe":[447,570]},
+    "earLeft": {"top":[886,421],"outer":[901,481],"lobe":[857,569]},
+    "neck": {"rightJawJoin":[484,646],"leftJawJoin":[821,649],"rightSide":[483,747],"leftSide":[822,747],"rightCollar":[455,814],"leftCollar":[848,811],"collarCenter":[655,964]}
+  },
+  "head-left-15": {
+    "hair": {"crown":[651,51],"rightOuter":[393,254],"leftOuter":[919,283],"rightTemple":[521,449],"leftTemple":[902,365],"fringeCenter":[743,321]},
+    "earRight": {"top":[444,422],"outer":[416,479],"lobe":[483,583]},
+    "earLeft": null,
+    "neck": {"rightJawJoin":[502,582],"leftJawJoin":[829,762],"rightSide":[503,747],"leftSide":[836,772],"rightCollar":[467,814],"leftCollar":[848,821],"collarCenter":[655,960]}
+  },
+  "head-right-15": {
+    "hair": {"crown":[659,51],"rightOuter":[411,267],"leftOuter":[930,296],"rightTemple":[441,394],"leftTemple":[829,462],"fringeCenter":[613,325]},
+    "earRight": {"visibleRim":[430,443]},
+    "earLeft": {"top":[893,425],"outer":[921,489],"lobe":[843,581]},
+    "neck": {"rightJawJoin":[483,702],"leftJawJoin":[840,589],"rightSide":[485,754],"leftSide":[820,747],"rightCollar":[462,820],"leftCollar":[845,816],"collarCenter":[650,961]}
+  }
+}

@@ -1,41 +1,16 @@
-export const Footer = () => {
-  return (
-    <footer className="bg-surface-container-lowest border-t border-outline-variant/10 py-12 px-8">
-      <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
-        <div className="text-left">
-          <span className="font-headline font-bold text-lg tracking-tight">
-            Francisco Ochoa Rodríguez
-          </span>
-          <p className="font-label text-[10px] text-on-surface-variant tracking-widest mt-2">
-            © 2024 | Architectural Pulse v1.0.2
-          </p>
-        </div>
-        
-        <div className="flex gap-12">
-          <a
-            href="https://github.com/fran8a"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="font-label text-xs tracking-widest uppercase hover:text-primary transition-colors"
-          >
-            GitHub
-          </a>
-          <a
-            href="#"
-            className="font-label text-xs tracking-widest uppercase hover:text-primary transition-colors"
-          >
-            LinkedIn
-          </a>
-          <a
-             href="https://www.instagram.com/fran.8a/"
-             target="_blank"
-             rel="noopener noreferrer"
-             className="font-label text-xs tracking-widest uppercase hover:text-primary transition-colors"
-          >
-            Instagram
-          </a>
-        </div>
-      </div>
-    </footer>
-  );
-};
+export const Footer = () => (
+  <footer className="site-shell relative z-10 text-sm text-on-surface-variant">
+    <div className="site-footer-rule" aria-hidden="true" />
+    <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 py-3">
+      <p>© {new Date().getFullYear()} Francisco Ochoa Rodríguez</p>
+      <a
+        href="https://www.instagram.com/fran.8a/"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="inline-flex min-h-11 items-center rounded-(--control-radius) underline-offset-4 hover:text-primary hover:underline"
+      >
+        Instagram
+      </a>
+    </div>
+  </footer>
+);

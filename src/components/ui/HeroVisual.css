@@ -1,0 +1,87 @@
+@layer components {
+  .hero-visual {
+    --hero-travel-x: 12px;
+    --hero-travel-y: 9px;
+    --hero-tilt: 3deg;
+    --hero-face: color-mix(in srgb, var(--color-primary-container) 62%, var(--color-surface-container));
+    --hero-highlight: color-mix(in srgb, var(--color-primary) 67%, var(--color-surface-container));
+    --hero-bevel: color-mix(in srgb, var(--color-primary-container) 66%, var(--color-background));
+    --hero-side: color-mix(in srgb, var(--color-primary-container) 33%, var(--color-background));
+    --hero-depth: var(--color-surface-container-lowest);
+    --hero-mark: var(--color-background);
+    --hero-halo-opacity: 0.20;
+    --hero-shadow-opacity: 0.43;
+    pointer-events: none;
+  }
+
+  .light .hero-visual {
+    --hero-face: color-mix(in srgb, var(--color-primary-container) 35%, var(--color-surface-container));
+    --hero-highlight: var(--color-surface-container);
+    --hero-bevel: color-mix(in srgb, var(--color-primary-container) 52%, var(--color-surface-container));
+    --hero-side: color-mix(in srgb, var(--color-primary-container) 68%, var(--color-surface-container));
+    --hero-depth: var(--color-primary-container);
+    --hero-mark: var(--color-primary);
+    --hero-halo-opacity: 0.17;
+    --hero-shadow-opacity: 0.17;
+  }
+
+  .hero-assembly {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+    transform: perspective(52rem)
+      translate3d(calc(var(--ambient-pointer-x, 0) * var(--hero-travel-x)), calc(var(--ambient-pointer-y, 0) * var(--hero-travel-y)), 0)
+      rotateX(calc(var(--ambient-pointer-y, 0) * var(--hero-tilt) * -1))
+      rotateY(calc(var(--ambient-pointer-x, 0) * var(--hero-tilt)));
+  }
+
+  .hero-stop-highlight { stop-color: var(--hero-highlight); }
+  .hero-stop-face { stop-color: var(--hero-face); }
+  .hero-stop-bevel { stop-color: var(--hero-bevel); }
+  .hero-stop-side { stop-color: var(--hero-side); }
+  .hero-stop-depth { stop-color: var(--hero-depth); }
+  .hero-stop-halo { stop-color: color-mix(in srgb, var(--color-primary-container) calc(var(--hero-halo-opacity) * 100%), transparent); }
+  .hero-stop-shadow { stop-color: color-mix(in srgb, var(--color-shadow-ink) calc(var(--hero-shadow-opacity) * 100%), transparent); }
+
+  .hero-volume-edge { stroke: color-mix(in srgb, var(--color-outline) 54%, transparent); }
+  .hero-volume-rim { stroke: color-mix(in srgb, var(--hero-highlight) 80%, var(--color-outline)); }
+  .hero-volume-inlay,
+  .hero-core-detail,
+  .hero-assembly-traces {
+    fill: none;
+    stroke: var(--hero-mark);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 0.7;
+    opacity: 0.35;
+  }
+
+  .hero-assembly-traces {
+    stroke: var(--color-outline);
+    opacity: 0.55;
+  }
+
+  .hero-assembly-traces circle { fill: var(--color-surface); }
+  .hero-core-mark { fill: var(--hero-mark); opacity: 0.82; }
+
+  .hero-module--rear { --module-duration: 16s; --module-delay: -3s; --module-drift: -5px; }
+  .hero-module--side { --module-duration: 19s; --module-delay: -7s; --module-drift: -5px; }
+  .hero-module--core { --module-duration: 18s; --module-delay: -5s; --module-drift: -3px; }
+  .hero-module--front { --module-duration: 17s; --module-delay: -11s; --module-drift: -7px; }
+
+  @media (width < 50rem) {
+    .hero-visual { opacity: 0.86; }
+  }
+
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .hero-module {
+      animation: hero-module-drift var(--module-duration) var(--module-delay) ease-in-out infinite paused;
+    }
+    .hero-visual[data-ambient-active="true"] .hero-module { animation-play-state: running; }
+  }
+}
+
+@keyframes hero-module-drift {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(var(--module-drift)); }
+}

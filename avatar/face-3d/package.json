@@ -1,0 +1,8 @@
+{
+  "name": "portfolio-face-3d",
+  "private": true,
+  "type": "module",
+  "scripts": { "start": "node server.mjs", "verify": "node verify.mjs" },
+  "dependencies": { "three": "0.187.0" },
+  "devDependencies": { "playwright": "1.65.2", "pngjs": "7.0.0" }
+}

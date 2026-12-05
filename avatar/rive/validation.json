@@ -1,0 +1,42 @@
+{
+  "canvas": [
+    1312,
+    1199
+  ],
+  "neutralVsMasterRgbMae": 0.152,
+  "neutralEyeRgbMae": 1.059,
+  "gazeEyeRoiRgbMae": {
+    "left": 2.919,
+    "right": 2.971,
+    "up": 1.855,
+    "down": 1.491,
+    "ul": 2.982,
+    "ur": 2.887,
+    "dl": 2.976,
+    "dr": 3.138
+  },
+  "horizontalTurnTorsoRgbMae": {
+    "head-left": 0.02758,
+    "head-right": 0.02758
+  },
+  "horizontalTurnCollarRgbMae": {
+    "head-left": 0.05733,
+    "head-right": 0.11929
+  },
+  "blink-partialEyeRgbMae": 6.026,
+  "blink-closedEyeRgbMae": 15.708,
+  "blink-returnRgbMae": 0.042,
+  "react-returnRgbMae": 0.042,
+  "reactFaceRgbMae": 10.718,
+  "reducedRgbMae": 0.01946,
+  "breathingRgbMae": 0.7961,
+  "otherAnimationsHeadXZeroRgbMae": {
+    "neutral": 0.0,
+    "gaze": 0.0,
+    "pitch": 3e-05,
+    "tilt": 0.00019,
+    "blink": 0.0,
+    "reaction": 0.00018,
+    "idle": 4e-05
+  }
+}

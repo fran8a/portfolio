@@ -5,7 +5,7 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Francisco Ochoa Rodríguez | Architectural Pulse</title>
-    <meta name="description" content="Portfolio of Francisco Ochoa Rodríguez - Information Systems Engineering Student & Full-Stack Developer. Exploring web development, backend systems, and modern architectural pulse." />
+    <meta name="description" content="Portfolio of Francisco Ochoa Rodríguez - Information Systems Engineer & Full-Stack Developer. Exploring web development, backend systems, and modern architectural pulse." />
     
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -26,9 +26,36 @@
         'opsz' 24
       }
     </style>
+    <noscript>
+      <style>
+        body { margin: 0; background: #101418; color: #e2e8f0; font-family: Inter, system-ui, sans-serif; }
+        .hero-static { box-sizing: border-box; display: grid; align-items: center; gap: 2rem; min-height: 100svh;
+          max-width: 87rem; margin-inline: auto; padding: 2.5rem clamp(1.25rem, 5vw, 4rem); }
+        .hero-static h1 { font: 700 clamp(2rem, 6vw, 4.75rem) / 1.05 'Space Grotesk', system-ui, sans-serif; }
+        .hero-static p { max-width: 49ch; line-height: 1.6; }
+        .hero-static a { display: inline-block; padding: .85rem 1.15rem; border: 1px solid currentColor;
+          border-radius: .75rem; color: inherit; }
+        .hero-static img { display: block; width: min(100%, 19rem); height: auto; justify-self: center; }
+        @media (min-width: 50rem) {
+          .hero-static { grid-template-columns: minmax(0, 1.33fr) minmax(0, 1fr); }
+          .hero-static img { width: min(100%, 28.125rem); }
+        }
+      </style>
+    </noscript>
   </head>
   <body>
     <div id="root"></div>
+    <noscript>
+      <main class="hero-static" aria-labelledby="hero-static-heading">
+        <div>
+          <p><strong>Francisco Ochoa Rodríguez</strong><br />Ingeniero en Sistemas de Información · Software Developer</p>
+          <h1 id="hero-static-heading">Desarrollo sistemas para servicios reales.</h1>
+          <p>Diseño y desarrollo soluciones de software con foco en arquitectura, integraciones y escalabilidad. Me interesa transformar problemas complejos en sistemas confiables, mantenibles y preparados para evolucionar.</p>
+          <a href="%BASE_URL%2025_Ochoa_Francisco_CV.pdf" download>Descargar CV</a>
+        </div>
+        <img src="%BASE_URL%portrait-v1.webp" width="1312" height="1199" alt="Retrato de Francisco Ochoa Rodríguez" />
+      </main>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

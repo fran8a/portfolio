@@ -1,3 +1,4 @@
+import { ArrowUpRight, BriefcaseBusiness, Download, GitFork, Mail, MessageCircle } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
 
 export const Contact = () => {
@@ -6,72 +7,53 @@ export const Contact = () => {
   const waUrl = `https://wa.me/542966231842?text=${encodeURIComponent(t('contact', 'waText'))}`;
   const mailUrl = `https://mail.google.com/mail/?view=cm&to=franochoarodriguez@gmail.com&su=${encodeURIComponent(t('contact', 'mailSubject'))}`;
 
+  const directLinks = [
+    { label: 'Email', value: 'franochoarodriguez@gmail.com', href: mailUrl, icon: Mail },
+    { label: 'WhatsApp', value: '+54 2966 231842', href: waUrl, icon: MessageCircle },
+    { label: 'LinkedIn', value: 'linkedin.com/in/fran-ochoa', href: 'https://linkedin.com/in/fran-ochoa', icon: BriefcaseBusiness },
+    { label: 'GitHub', value: 'github.com/fran8a', href: 'https://github.com/fran8a', icon: GitFork },
+  ];
+
   return (
-    <section className="py-32 px-8 max-w-4xl mx-auto text-center" id="contact">
-      <h2 className="font-headline text-4xl md:text-6xl font-bold tracking-tighter mb-8">
-        {t('contact', 'title')}
-      </h2>
-      <p className="text-on-surface-variant text-lg mb-16">
-        {t('contact', 'desc')}
-      </p>
+    <section id="contact" tabIndex={-1} aria-labelledby="contact-title" className="section-spacing">
+      <div className="site-shell">
+        <div className="grid grid-cols-1 items-start gap-(--section-gap) lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <h2 id="contact-title" className="section-title">{t('contact', 'title')}</h2>
+            <p className="section-copy mt-4 max-w-md">{t('contact', 'desc')}</p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <a href={waUrl} target="_blank" rel="noopener noreferrer" className="site-control site-control--primary">
+                {t('contact', 'sendMsg')}
+                <ArrowUpRight className="site-arrow [--arrow-x:2px] [--arrow-y:-2px]" size={16} strokeWidth={1.75} aria-hidden="true" />
+              </a>
+              <a href={t('hero', 'cvPath')} download className="site-control">
+                {t('hero', 'downloadCv')}
+                <Download size={16} strokeWidth={1.75} aria-hidden="true" />
+              </a>
+            </div>
+          </div>
 
-      <div className="grid md:grid-cols-3 gap-8 mb-16">
-        <a
-          href={mailUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="bg-surface-container p-8 hover:bg-surface-container-high transition-colors group"
-        >
-          <span className="material-symbols-outlined text-primary mb-4 block scale-125 group-hover:rotate-12 transition-transform">
-            mail
-          </span>
-          <span className="block font-label text-[10px] uppercase tracking-widest opacity-50 mb-2">
-            Email
-          </span>
-          <span className="text-sm font-medium">
-            franochoarodriguez@gmail.com
-          </span>
-        </a>
-
-        <a
-          href={waUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="bg-surface-container p-8 hover:bg-surface-container-high transition-colors group"
-        >
-          <span className="material-symbols-outlined text-primary mb-4 block scale-125 group-hover:rotate-12 transition-transform">
-            call
-          </span>
-          <span className="block font-label text-[10px] uppercase tracking-widest opacity-50 mb-2">
-            WhatsApp
-          </span>
-          <span className="text-sm font-medium">+54 2966 231842</span>
-        </a>
-
-        <a
-          href="https://linkedin.com/in/fran-ochoa"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="bg-surface-container p-8 hover:bg-surface-container-high transition-colors group"
-        >
-          <span className="material-symbols-outlined text-primary mb-4 block scale-125 group-hover:rotate-12 transition-transform">
-            share
-          </span>
-          <span className="block font-label text-[10px] uppercase tracking-widest opacity-50 mb-2">
-            LinkedIn
-          </span>
-          <span className="text-sm font-medium">/in/fran-ochoa</span>
-        </a>
+          <div className="lg:col-span-7">
+            <h3 className="mb-3 font-label text-sm font-bold text-on-surface-variant">
+              {t('contact', 'directLinks')}
+            </h3>
+            <ul className="grid grid-cols-1 gap-3 min-[42rem]:grid-cols-2">
+              {directLinks.map(({ label, value, href, icon: Icon }) => (
+                <li key={label} className="min-w-0">
+                  <a href={href} target="_blank" rel="noopener noreferrer" className="site-card site-card--link grid h-full grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 p-4">
+                    <Icon size={19} strokeWidth={1.75} className="text-primary" aria-hidden="true" />
+                    <span>
+                      <span className="block font-label text-sm font-bold">{label}</span>
+                      <span className="mt-0.5 block text-sm wrap-anywhere text-on-surface-variant">{value}</span>
+                    </span>
+                    <ArrowUpRight className="site-arrow text-on-surface-variant [--arrow-x:2px] [--arrow-y:-2px]" size={16} strokeWidth={1.75} aria-hidden="true" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
       </div>
-
-      <a
-        href={waUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="inline-block w-full md:w-auto bg-primary-container text-on-primary-fixed px-16 py-5 font-label font-bold text-sm tracking-[0.2em] uppercase hover:shadow-[0_0_35px_rgba(0,212,255,0.3)] transition-all"
-      >
-        {t('contact', 'sendMsg')}
-      </a>
     </section>
   );
 };

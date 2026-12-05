@@ -1,0 +1,29 @@
+@layer components {
+  .interactive-avatar {
+    position: relative;
+    inline-size: 100%;
+    pointer-events: none;
+  }
+
+  .interactive-avatar__portrait {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+  }
+
+  .interactive-avatar__canvas {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    visibility: hidden;
+  }
+
+  .interactive-avatar[data-animating="true"] .interactive-avatar__portrait { opacity: 0; }
+  .interactive-avatar[data-animating="true"] .interactive-avatar__canvas { visibility: visible; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .interactive-avatar[data-animating="true"] .interactive-avatar__portrait { opacity: 1; }
+    .interactive-avatar[data-animating="true"] .interactive-avatar__canvas { visibility: hidden; }
+  }
+}

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portfolio Avatar</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/styles.css">
+  <script defer src="/runtime/rive.js"></script>
+  <script type="module" src="/controller.mjs"></script>
+</head>
+<body>
+  <main class="lab">
+    <section class="portrait" aria-labelledby="title">
+      <header>
+        <h1 id="title">Portfolio Avatar</h1>
+        <span id="status" role="status">Cargando</span>
+      </header>
+      <div id="stage" data-tone="dark">
+        <canvas id="avatar" aria-label="Retrato facial interactivo"></canvas>
+      </div>
+      <div class="toolbar">
+        <label class="compact">Fondo
+          <select id="tone">
+            <option value="dark">Oscuro</option>
+            <option value="light">Claro</option>
+          </select>
+        </label>
+        <button type="button" id="zoom" aria-pressed="false">Ampliar</button>
+      </div>
+    </section>
+
+    <aside class="controls" aria-labelledby="control-title">
+      <h2 id="control-title">Controles</h2>
+      <fieldset id="inputs" disabled>
+        <div class="actions">
+          <button type="button" id="blink">Parpadear</button>
+          <button type="button" id="react">Saludar</button>
+          <button type="button" id="reset">Centrar</button>
+        </div>
+        <label class="toggle"><input id="track" type="checkbox" checked> Seguir el cursor</label>
+        <label class="toggle"><input id="breathing" type="checkbox" checked> Respiración</label>
+        <label class="toggle"><input id="autoBlink" type="checkbox" checked> Parpadeo automático</label>
+        <label class="toggle"><input id="reducedMotion" type="checkbox"> Movimiento reducido</label>
+        <div id="sliders"></div>
+      </fieldset>
+    </aside>
+  </main>
+</body>
+</html>

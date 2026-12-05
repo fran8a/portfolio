@@ -1,0 +1,50 @@
+{
+  "width": 1312,
+  "height": 1199,
+  "center": [
+    655,
+    600
+  ],
+  "stride": 13,
+  "vertices": 27634,
+  "triangles": 55264,
+  "fit": {
+    "template": "ICT FaceKit Light",
+    "revision": "da5f95a607f5e6b37755b38d3385d7f2853732e5",
+    "identityModes": 28,
+    "activeModeL2": 8.889,
+    "reprojectionRmsPx": {
+      "neutral": 13.28,
+      "head-right-15": 8.63,
+      "head-left-15": 8.49
+    },
+    "relativeYawDeg": {
+      "neutral": 0.0,
+      "head-right-15": -15.3,
+      "head-left-15": 30.0
+    }
+  },
+  "depth": {
+    "noseZPx": 423.1,
+    "chinZPx": 358.6,
+    "earAnchorZPx": 104.7,
+    "skullPriorMidZPx": 220.9,
+    "rotationPivotZPx": 96.1,
+    "scalp": "closed silhouette envelope above the scan-derived frontal surface"
+  },
+  "correction": [
+    [
+      6.0,
+      1.0,
+      0.0
+    ],
+    [
+      -4.0,
+      -9.0,
+      -9.0
+    ]
+  ],
+  "zRangePx": -359.31,
+  "zMaxPx": 328.51,
+  "rearCoverageFromSides": 0.073
+}

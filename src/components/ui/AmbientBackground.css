@@ -1,0 +1,104 @@
+@property --ambient-glow {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: transparent;
+}
+
+@layer components {
+  .ambient-background {
+    position: fixed;
+    z-index: 0;
+    inset: 0;
+    overflow: clip;
+    pointer-events: none;
+    opacity: var(--ambient-intensity, 1);
+  }
+
+  .ambient-layer {
+    position: absolute;
+    inset: -6rem;
+    transform: translate3d(var(--ambient-x, 0px), var(--ambient-y, 0px), 0);
+  }
+
+  .ambient-layer::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      ellipse var(--glow-size) at var(--glow-position),
+      var(--ambient-glow) 0%,
+      color-mix(in srgb, var(--ambient-glow) 48%, transparent) 44%,
+      transparent 93%
+    );
+    transition: --ambient-glow var(--portfolio-theme-duration) cubic-bezier(0.65, 0, 0.35, 1) !important;
+  }
+
+  .ambient-layer--upper {
+    --glow-position: 77% 24%;
+    --glow-size: 60% 73%;
+    --drift-time: 47s;
+    --drift-delay: -6s;
+    --drift-x: 16px;
+    --drift-y: 11px;
+  }
+
+  .ambient-layer--upper::before {
+    --ambient-glow: var(--color-ambient-upper);
+  }
+
+  .ambient-layer--lower {
+    --glow-position: 34% 79%;
+    --glow-size: 62% 65%;
+    --drift-time: 53s;
+    --drift-delay: -22s;
+    --drift-x: -13px;
+    --drift-y: 8px;
+  }
+
+  .ambient-layer--lower::before {
+    --ambient-glow: var(--color-ambient-lower);
+  }
+
+  .ambient-layer--edge {
+    --glow-position: 96% 86%;
+    --glow-size: 47% 65%;
+    --drift-time: 59s;
+    --drift-delay: -33s;
+    --drift-x: -10px;
+    --drift-y: -12px;
+  }
+
+  .ambient-layer--edge::before {
+    --ambient-glow: var(--color-ambient-edge);
+  }
+
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .ambient-layer::before {
+      animation: ambient-drift var(--drift-time) var(--drift-delay) ease-in-out infinite;
+    }
+
+    .ambient-background[data-paused="true"] .ambient-layer::before {
+      animation-play-state: paused;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ambient-layer::before {
+      transition: none !important;
+    }
+  }
+}
+
+@keyframes ambient-drift {
+  37% {
+    transform: translate3d(var(--drift-x), var(--drift-y), 0);
+  }
+
+  72% {
+    transform: translate3d(calc(-0.55 * var(--drift-x)), calc(-0.65 * var(--drift-y)), 0);
+  }
+
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+}

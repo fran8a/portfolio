@@ -1,0 +1,37 @@
+{
+  "renderer": "Three.js WebGL2",
+  "geometry": {
+    "vertices": 27634,
+    "triangles": 55264,
+    "weldedEdges": 82896
+  },
+  "turns": {
+    "5": {
+      "facialChange": 12.579,
+      "torsoChange": 0
+    },
+    "10": {
+      "facialChange": 18.489,
+      "torsoChange": 0
+    },
+    "15": {
+      "facialChange": 23.28,
+      "torsoChange": 0
+    },
+    "-15": {
+      "facialChange": 23.857,
+      "torsoChange": 0
+    },
+    "-10": {
+      "facialChange": 18.758,
+      "torsoChange": 0
+    },
+    "-5": {
+      "facialChange": 12.666,
+      "torsoChange": 0
+    }
+  },
+  "reset": true,
+  "dpr": 2,
+  "mobile": true
+}

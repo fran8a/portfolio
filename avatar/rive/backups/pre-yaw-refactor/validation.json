@@ -1,0 +1,25 @@
+{
+  "canvas": [
+    1312,
+    1199
+  ],
+  "neutralVsMasterRgbMae": 0.152,
+  "neutralEyeRgbMae": 1.059,
+  "gazeEyeRoiRgbMae": {
+    "left": 2.919,
+    "right": 2.971,
+    "up": 1.855,
+    "down": 1.491,
+    "ul": 2.983,
+    "ur": 2.887,
+    "dl": 2.976,
+    "dr": 3.138
+  },
+  "blink-partialEyeRgbMae": 6.916,
+  "blink-closedEyeRgbMae": 18.726,
+  "blink-returnRgbMae": 0.00355,
+  "react-returnRgbMae": 0.00355,
+  "reactFaceRgbMae": 11.464,
+  "reducedRgbMae": 0.01946,
+  "breathingRgbMae": 0.7961
+}

@@ -1,0 +1,34 @@
+{
+  "Upper_Eyelid_Half_Right": [
+    3,
+    3,
+    144,
+    36,
+    486,
+    387
+  ],
+  "Eyelids_Closed_Right": [
+    150,
+    3,
+    144,
+    69,
+    486,
+    387
+  ],
+  "Upper_Eyelid_Half_Left": [
+    3,
+    75,
+    145,
+    35,
+    674,
+    387
+  ],
+  "Eyelids_Closed_Left": [
+    151,
+    75,
+    145,
+    69,
+    674,
+    387
+  ]
+}
