@@ -79,14 +79,13 @@ export const technologyGroups: readonly TechnologyGroup[] = [
     items: [
       ['TypeScript', 'typescript'], ['React', 'react'], ['React Native', 'reactnative'],
       ['Vue.js', 'vuejs'], ['Quasar', 'quasar'], ['JavaScript', 'javascript'],
-      ['Next.js', 'nextjs'], ['Capacitor', 'capacitor'],
+      ['Capacitor', 'capacitor'],
     ],
   },
   {
     title: 'techBackend',
     items: [
-      ['Python', 'python'], ['FastAPI', 'fastapi'], ['Node.js', 'nodejs'],
-      ['Express', 'express'], ['.NET', 'dotnetcore'],
+      ['Python', 'python'], ['FastAPI', 'fastapi'], ['.NET', 'dotnetcore'],
     ],
   },
   {

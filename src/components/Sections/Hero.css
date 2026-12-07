@@ -1,106 +1,92 @@
 @layer components {
   .hero-section {
-    --hero-stagger: 48ms;
     display: grid;
     align-items: center;
-    min-block-size: min(100svh, 68rem);
-    padding-block: calc(var(--site-header-height) + clamp(1.5rem, 3vw, 3rem)) clamp(2.5rem, 5vw, 4.75rem);
+    padding-block: calc(var(--site-header-height) + clamp(2rem, 6vw, 4.5rem)) clamp(2.25rem, 6vw, 5rem);
   }
 
   .hero-layout {
     display: grid;
+    grid-template-areas: 'identity portrait' 'copy copy' 'actions actions';
+    grid-template-columns: minmax(0, 1fr) minmax(0, min(27%, 8rem));
     align-items: center;
-    gap: clamp(1.25rem, 3.5vw, 3rem);
-    max-inline-size: 87rem;
+    column-gap: clamp(0.75rem, 3.5vw, 3rem);
+    row-gap: 1.15rem;
   }
 
-  .hero-copy {
-    min-inline-size: 0;
-    container-type: inline-size;
-  }
-
-  .hero-identity {
-    display: grid;
-    gap: 0.35rem;
-    margin-block-end: clamp(1.5rem, 3.4vw, 2.75rem);
-  }
-
-  .hero-name {
-    color: var(--color-on-surface);
-    font: 700 clamp(1.45rem, 1.08rem + 1.4vw, 2.1rem) / 1.12 var(--font-headline);
-    letter-spacing: -0.04em;
-  }
-
-  .hero-role {
-    color: var(--color-on-surface-variant);
-    font: 400 clamp(0.87rem, 0.78rem + 0.37vw, 1.04rem) / 1.5 var(--font-headline);
-    text-wrap: pretty;
-  }
+  .hero-identity { grid-area: identity; }
 
   .hero-title {
     color: var(--color-on-surface);
-    font: 700 clamp(1.875rem, 9.2vw, 3.75rem) / 1.05 var(--font-headline);
-    letter-spacing: -0.048em;
+    font: 700 clamp(1.625rem, 6.8vw, 3.375rem) / 1.05 var(--font-headline);
+    letter-spacing: -0.045em;
     text-wrap: balance;
-    animation-delay: var(--hero-stagger);
   }
 
-  .hero-title span {
-    display: block;
+  .hero-role {
+    margin-block-start: 0.45rem;
     color: var(--color-primary);
+    font: 700 clamp(1rem, 3.4vw, 1.625rem) / 1.2 var(--font-headline);
+  }
+
+  .hero-copy {
+    grid-area: copy;
+    font-size: clamp(0.975rem, 0.92rem + 0.3vw, 1.125rem);
+    line-height: 1.5;
+  }
+
+  .hero-work { font-weight: 600; }
+
+  .hero-availability {
+    margin-block-start: 0.3rem;
+    color: var(--color-on-surface);
   }
 
   .hero-description {
     max-inline-size: 49ch;
-    margin-block-start: clamp(1.1rem, 2.3vw, 1.75rem);
-    font-size: clamp(0.99rem, 0.91rem + 0.33vw, 1.15rem);
+    margin-block-start: 0.85rem;
     text-wrap: pretty;
-    animation-delay: calc(2 * var(--hero-stagger));
   }
 
   .hero-actions {
+    grid-area: actions;
     display: flex;
     flex-wrap: wrap;
-    gap: 0.625rem;
-    margin-block-start: clamp(1.4rem, 2.75vw, 2.25rem);
-    animation-delay: calc(3 * var(--hero-stagger));
+    align-items: center;
+    gap: 0.5rem 0.625rem;
   }
 
   .hero-actions .site-control {
     min-block-size: 3.125rem;
-    gap: 0.625rem;
-    padding-inline: clamp(0.75rem, 2.2vw, 1.25rem);
+    padding-inline: clamp(0.65rem, 2.2vw, 1.25rem);
   }
 
   .hero-visual-slot {
-    inline-size: min(100%, 19rem);
+    grid-area: portrait;
     justify-self: center;
-    animation-delay: calc(4 * var(--hero-stagger));
+    inline-size: min(100%, 23rem);
+    overflow: hidden;
+    border: 1px solid var(--card-border);
+    border-radius: clamp(0.6rem, 2vw, 1.5rem);
+    padding-block-start: clamp(0.35rem, 2vw, 1.5rem);
+    background: linear-gradient(150deg, var(--color-surface-container-highest), var(--color-surface-container-lowest));
+    box-shadow: var(--shadow-portfolio);
   }
 
-  .hero-enter {
-    animation-name: hero-fade-up;
-    animation-duration: var(--motion-reveal);
-    animation-timing-function: var(--motion-ease);
-    animation-fill-mode: backwards;
-  }
+  .hero-enter { animation: hero-fade-up var(--motion-reveal) var(--motion-ease) backwards; }
+  .hero-actions:focus-within { animation: none; }
 
-  .hero-actions:focus-within {
-    animation: none;
-  }
+  @media (min-width: 48rem) {
+    .hero-section { min-block-size: min(77svh, 46rem); }
 
-  @media (min-width: 50rem) {
     .hero-layout {
-      grid-template-columns: minmax(0, 1.33fr) minmax(0, 1fr);
+      grid-template-areas: 'identity portrait' 'copy portrait' 'actions portrait';
+      grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+      grid-template-rows: auto auto auto;
+      row-gap: clamp(1rem, 2vw, 1.6rem);
     }
 
-    .hero-title {
-      font-size: clamp(2.4rem, 9.85cqi, 4.75rem);
-    }
-
-    .hero-visual-slot {
-      inline-size: min(100%, 28.125rem);
-    }
+    .hero-title { font-size: clamp(3rem, 4.5vw, 4.5rem); }
   }
 
   @media (prefers-reduced-motion: reduce) {
