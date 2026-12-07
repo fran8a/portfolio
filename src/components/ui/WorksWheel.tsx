@@ -3,13 +3,16 @@ import { useImperativeHandle, useLayoutEffect, useRef, useState, useSyncExternal
 import type { PointerEvent, Ref } from 'react';
 import './WorksWheel.css';
 
-interface WorksWheelItem {
+const caseFields = ['problem', 'role', 'solution', 'result'] as const;
+type CaseField = (typeof caseFields)[number];
+
+interface WorksWheelItem extends Record<CaseField, string> {
   id: string;
   title: string;
-  description: string;
   image: string;
   href: string | null;
   tags: readonly string[];
+  resultSource?: string;
 }
 
 export interface WorksWheelHandle {
@@ -18,7 +21,7 @@ export interface WorksWheelHandle {
 
 interface WorksWheelProps {
   items: readonly WorksWheelItem[];
-  labels: Record<'title' | 'gallery' | 'browse' | 'index' | 'previous' | 'next' | 'overview' | 'action' | 'private' | 'newTab', string>;
+  labels: Record<'title' | 'gallery' | 'browse' | 'index' | 'previous' | 'next' | 'overview' | 'action' | 'private' | 'newTab' | 'source' | CaseField, string>;
   handleRef?: Ref<WorksWheelHandle>;
 }
 
@@ -55,8 +58,28 @@ const Icon = ({ name }: { name: keyof typeof icons }) => {
   return <Glyph className="shrink-0" size={16} strokeWidth={1.75} aria-hidden="true" />;
 };
 
+const ProjectCase = ({ item, labels }: { item: WorksWheelItem; labels: WorksWheelProps['labels'] }) => (
+  <dl className="grid gap-2 text-sm leading-relaxed text-on-surface-variant">
+    {caseFields.map((field) => (
+      <div key={field}>
+        <dt className="font-semibold text-on-surface">{labels[field]}</dt>
+        <dd>
+          {item[field]}
+          {field === 'result' && item.resultSource && (
+            <a className="ms-1 text-primary underline underline-offset-2" href={item.resultSource} target="_blank" rel="noopener noreferrer">
+              {labels.source}<span className="sr-only"> ({labels.newTab})</span>
+            </a>
+          )}
+        </dd>
+      </div>
+    ))}
+  </dl>
+);
+
 const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
 const cardRatio = 1.47;
+const wheelStepDistance = 48;
+const wheelGesturePause = 150;
 
 // A single turn interpolates the ring (0) into the drum (1 onward).
 // The original ring and drum motion is based on Works Wheel by Crafter UI.
@@ -125,6 +148,7 @@ export const WorksWheel = ({ items, labels, handleRef }: WorksWheelProps) => {
   const [selected, setSelected] = useState(-1);
   const count = items.length;
   const current = clamp(selected, -1, count - 1);
+  const isOverview = current === -1;
   const project = items[current];
 
   useLayoutEffect(() => {
@@ -164,12 +188,51 @@ export const WorksWheel = ({ items, labels, handleRef }: WorksWheelProps) => {
         frame = requestAnimationFrame(animate);
       }
     };
+
+    let wheelDistance = 0;
+    let lastWheelTime = -Infinity;
+    let wheelPosition = target.current;
+
+    const onWheel = (event: WheelEvent) => {
+      // Some browsers report deltas differently depending on when deltaMode is read.
+      const mode = event.deltaMode;
+      const { deltaX, deltaY, timeStamp } = event;
+      if (event.ctrlKey || event.defaultPrevented || !event.cancelable || drag.current?.axis) return;
+      if (deltaY === 0 || Math.abs(deltaY) < Math.abs(deltaX)) return;
+
+      const direction = Math.sign(deltaY);
+      const position = Math.round(target.current);
+      const next = clamp(position + direction, 0, count);
+      if (next === position) {
+        wheelDistance = 0;
+        return;
+      }
+
+      event.preventDefault();
+      if (timeStamp - lastWheelTime > wheelGesturePause || wheelPosition !== target.current || wheelDistance * direction < 0) {
+        wheelDistance = 0;
+      }
+      lastWheelTime = timeStamp;
+      wheelPosition = target.current;
+
+      const unit = mode === WheelEvent.DOM_DELTA_LINE ? 16 : mode === WheelEvent.DOM_DELTA_PAGE ? stage.clientHeight : 1;
+      wheelDistance += deltaY * unit;
+      if (Math.abs(wheelDistance) < wheelStepDistance) return;
+
+      setSelected(next - 1);
+      motion.current?.(next);
+      wheelPosition = next;
+      wheelDistance = 0;
+    };
+
     draw();
     resize.observe(stage);
+    stage.addEventListener('wheel', onWheel, { passive: false });
 
     return () => {
       cancelAnimationFrame(frame);
       resize.disconnect();
+      stage.removeEventListener('wheel', onWheel);
       motion.current = null;
     };
   }, [count, prefersReducedMotion]);
@@ -241,9 +304,7 @@ export const WorksWheel = ({ items, labels, handleRef }: WorksWheelProps) => {
                 <h3 className="font-headline text-xl font-bold tracking-tight text-on-surface">
                   {item.title}
                 </h3>
-                <p className="text-sm leading-relaxed text-on-surface-variant">
-                  {item.description}
-                </p>
+                <ProjectCase item={item} labels={labels} />
                 <ul className="mt-auto flex flex-wrap gap-1.5 pt-2">
                   {item.tags.map((tag) => (
                     <li key={tag} className="rounded-md bg-primary/10 px-2 py-0.5 font-label text-xs text-primary">
@@ -360,7 +421,7 @@ export const WorksWheel = ({ items, labels, handleRef }: WorksWheelProps) => {
                 <img src={item.image} alt="" draggable={false} loading="lazy" decoding="async" />
                 <span className="works-wheel-cover-caption">{item.title}</span>
                 <span className="works-wheel-cover-icon">
-                  <Icon name={item.href ? 'external' : 'lock'} />
+                  <Icon name={isOverview ? 'next' : item.href ? 'external' : 'lock'} />
                 </span>
               </>
             );
@@ -372,13 +433,24 @@ export const WorksWheel = ({ items, labels, handleRef }: WorksWheelProps) => {
                 className="works-wheel-card"
                 aria-hidden={current >= 0 && Math.abs(current - index) > 1 ? true : undefined}
               >
-                {item.href ? (
+                {isOverview ? (
+                  <button
+                    type="button"
+                    className="works-wheel-cover"
+                    onClick={() => {
+                      stageRef.current?.focus({ preventScroll: true });
+                      goTo(index);
+                    }}
+                  >
+                    {cover}
+                  </button>
+                ) : item.href ? (
                   <a
                     className="works-wheel-cover"
                     href={item.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    tabIndex={current === -1 || current === index ? 0 : -1}
+                    tabIndex={current === index ? 0 : -1}
                     aria-label={`${item.title} (${labels.newTab})`}
                   >
                     {cover}
@@ -395,7 +467,7 @@ export const WorksWheel = ({ items, labels, handleRef }: WorksWheelProps) => {
         </div>
         <div className="works-wheel-intro">
           <h2 id="projects-title" className="section-title">{labels.title}</h2>
-          {current === -1 && (
+          {isOverview && (
             <button
               type="button"
               className="site-control works-wheel-browse"
@@ -442,7 +514,7 @@ export const WorksWheel = ({ items, labels, handleRef }: WorksWheelProps) => {
       {project && (
         <article className="works-wheel-details" aria-live="polite">
           <h3>{project.title}</h3>
-          <p className="text-sm leading-relaxed text-on-surface-variant">{project.description}</p>
+          <ProjectCase item={project} labels={labels} />
           <ul className="flex flex-wrap gap-1.5">
             {project.tags.map((tag) => (
               <li key={tag} className="rounded-lg bg-primary/10 px-2 py-1 font-label text-xs text-primary">{tag}</li>

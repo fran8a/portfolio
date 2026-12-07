@@ -53,12 +53,17 @@
   box-shadow: var(--shadow-portfolio);
 }
 
-a.works-wheel-cover {
+:is(a, button).works-wheel-cover {
   transition: border-color var(--motion-surface) var(--motion-ease);
 }
 
+button.works-wheel-cover {
+  cursor: pointer;
+  text-align: start;
+}
+
 @media (hover: hover) and (pointer: fine) {
-  a.works-wheel-cover:hover { border-color: var(--color-outline); }
+  :is(a, button).works-wheel-cover:hover { border-color: var(--color-outline); }
 }
 
 .works-wheel-cover img {
@@ -226,16 +231,12 @@ a.works-wheel-cover {
 }
 
 @media (min-width: 56rem) and (hover: hover) and (pointer: fine) {
-  a.works-wheel-cover .works-wheel-cover-caption,
-  a.works-wheel-cover .works-wheel-cover-icon {
+  :is(a, button).works-wheel-cover :is(.works-wheel-cover-caption, .works-wheel-cover-icon) {
     opacity: 0;
     transition: opacity var(--motion-quick) var(--motion-ease);
   }
 
-  a.works-wheel-cover:hover .works-wheel-cover-caption,
-  a.works-wheel-cover:hover .works-wheel-cover-icon,
-  a.works-wheel-cover:focus-visible .works-wheel-cover-caption,
-  a.works-wheel-cover:focus-visible .works-wheel-cover-icon {
+  :is(a, button).works-wheel-cover:is(:hover, :focus-visible) :is(.works-wheel-cover-caption, .works-wheel-cover-icon) {
     opacity: 1;
   }
 }

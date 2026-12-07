@@ -636,11 +636,6 @@ export const IntroExperience = () => {
     };
   }, [theme]);
 
-  const cvPath =
-    language === 'en'
-      ? '/2025_Ochoa_Francisco_CV_English.pdf'
-      : '/2025_Ochoa_Francisco_CV.pdf';
-
   const stats = useMemo(
     () => [
       { value: '5+', label: t('hero', 'statProjects') },
@@ -718,7 +713,7 @@ export const IntroExperience = () => {
                 {t('hero', 'viewProjects')}
               </a>
               <a
-                href={cvPath}
+                href={t('hero', 'cvPath')}
                 download
                 className="model-secondary-action"
               >

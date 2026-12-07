@@ -1,5 +1,9 @@
 # React + TypeScript + Vite
 
+## URL pública del portfolio
+
+El build de producción usa `VITE_SITE_URL` de `.env.production` para generar el enlace canónico y las etiquetas Open Graph. Si cambia el dominio, actualizá ese archivo o definí `VITE_SITE_URL` en el entorno de compilación. Si se publica en una subruta, incluí esa ruta en la URL y usá la misma subruta como `base` de Vite.
+
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
 Currently, two official plugins are available:

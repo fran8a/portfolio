@@ -1,7 +1,7 @@
 import { ArrowUp, Building2, Languages, Layers3 } from 'lucide-react';
 import type { MouseEvent, ReactNode } from 'react';
 import { useLanguage } from '../../context/LanguageContext';
-import { projects } from '../../data/projects';
+import { getProjectCase, projects } from '../../data/projects';
 import { educationTimeline, experiences, languages, technicalFocus, technologyGroups } from '../../data/trajectory';
 import { useRevealOnScroll } from '../../hooks/useRevealOnScroll';
 import './Trajectory.css';
@@ -62,7 +62,7 @@ interface ExperienceCardProps extends TrajectoryProps {
 }
 
 const ExperienceCard = ({ experience, onSelectProject }: ExperienceCardProps) => {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const { organization, role, department, start, end, description, areas, projectIds, logo } = experience;
   const relatedProjects = projectIds.flatMap((id) => projects.find((project) => project.id === id) ?? []);
 
@@ -94,10 +94,10 @@ const ExperienceCard = ({ experience, onSelectProject }: ExperienceCardProps) =>
         <div className="trajectory-related">
           <p>{t('trajectory', 'relatedProjects')}</p>
           <ul>
-            {relatedProjects.map(({ id, title }) => (
+            {relatedProjects.map(({ id }) => (
               <li key={id}>
                 <a href="#projects" onClick={(event) => selectProject(event, id)}>
-                  {title}
+                  {getProjectCase(language, id).title}
                   <ArrowUp aria-hidden="true" size={16} strokeWidth={1.75} />
                 </a>
               </li>
