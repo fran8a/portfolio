@@ -5,6 +5,12 @@
   align-items: start;
 }
 
+.trajectory-column {
+  display: grid;
+  min-width: 0;
+  gap: 1rem;
+}
+
 .trajectory-card {
   min-width: 0;
   padding: clamp(1rem, 2.4vw, 2rem);
@@ -346,6 +352,10 @@
     gap: 1.25rem;
   }
 
+  .trajectory-column {
+    gap: 1.25rem;
+  }
+
   .trajectory-card--experience {
     grid-column: 1 / -1;
   }
@@ -354,17 +364,6 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 1.25rem;
   }
-}
-
-@media (min-width: 64rem) {
-  .trajectory-grid {
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-  }
-
-  .trajectory-card--education { grid-column: span 5; }
-  .trajectory-card--stack { grid-column: span 7; }
-  .trajectory-card--focus { grid-column: span 8; }
-  .trajectory-card--languages { grid-column: span 4; }
 }
 
 @media (min-width: 58rem) {

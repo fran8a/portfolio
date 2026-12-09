@@ -421,7 +421,7 @@ export const WorksWheel = ({ items, labels, handleRef }: WorksWheelProps) => {
                 <img src={item.image} alt="" draggable={false} loading="lazy" decoding="async" />
                 <span className="works-wheel-cover-caption">{item.title}</span>
                 <span className="works-wheel-cover-icon">
-                  <Icon name={isOverview ? 'next' : item.href ? 'external' : 'lock'} />
+                  <Icon name={isOverview || current !== index ? 'next' : item.href ? 'external' : 'lock'} />
                 </span>
               </>
             );
@@ -433,7 +433,7 @@ export const WorksWheel = ({ items, labels, handleRef }: WorksWheelProps) => {
                 className="works-wheel-card"
                 aria-hidden={current >= 0 && Math.abs(current - index) > 1 ? true : undefined}
               >
-                {isOverview ? (
+                {isOverview || current !== index ? (
                   <button
                     type="button"
                     className="works-wheel-cover"

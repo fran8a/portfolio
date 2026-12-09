@@ -65,12 +65,6 @@
     grid-area: portrait;
     justify-self: center;
     inline-size: min(100%, 23rem);
-    overflow: hidden;
-    border: 1px solid var(--card-border);
-    border-radius: clamp(0.6rem, 2vw, 1.5rem);
-    padding-block-start: clamp(0.35rem, 2vw, 1.5rem);
-    background: linear-gradient(150deg, var(--color-surface-container-highest), var(--color-surface-container-lowest));
-    box-shadow: var(--shadow-portfolio);
   }
 
   .hero-enter { animation: hero-fade-up var(--motion-reveal) var(--motion-ease) backwards; }

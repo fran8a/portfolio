@@ -202,8 +202,6 @@ button.works-wheel-cover {
 
   .works-wheel-index {
     grid-template-columns: minmax(0, 1fr);
-    max-height: 32svh;
-    overflow-y: auto;
   }
 
   .works-wheel-index button {
@@ -218,11 +216,9 @@ button.works-wheel-cover {
     top: 50%;
     left: max(var(--page-gutter), calc((100% - var(--content-width)) / 2 + var(--page-gutter)));
     width: min(24%, 19rem);
-    max-height: 72svh;
     translate: 0 -50%;
     margin: 0;
     padding: 3px;
-    overflow-y: auto;
   }
 }
 

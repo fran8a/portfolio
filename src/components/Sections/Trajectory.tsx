@@ -195,12 +195,16 @@ export const Trajectory = ({ onSelectProject }: TrajectoryProps) => {
           {experiences.map((experience) => (
             <ExperienceCard key={experience.organization} experience={experience} onSelectProject={onSelectProject} />
           ))}
-          <EducationTimeline />
-          <TechnologyStack />
-          <TrajectoryCard variant="focus" title={t('trajectory', 'focusTitle')}>
-            <TopicList topics={technicalFocus} className="trajectory-focus-areas" />
-          </TrajectoryCard>
-          <LanguagesCard />
+          <div className="trajectory-column">
+            <EducationTimeline />
+            <TrajectoryCard variant="focus" title={t('trajectory', 'focusTitle')}>
+              <TopicList topics={technicalFocus} className="trajectory-focus-areas" />
+            </TrajectoryCard>
+          </div>
+          <div className="trajectory-column">
+            <TechnologyStack />
+            <LanguagesCard />
+          </div>
         </div>
       </div>
     </section>
