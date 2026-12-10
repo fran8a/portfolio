@@ -80,6 +80,17 @@ const clamp = (value: number, min: number, max: number) => Math.min(max, Math.ma
 const cardRatio = 1.47;
 const wheelStepDistance = 48;
 const wheelGesturePause = 150;
+const overviewEntranceDuration = 560;
+
+const getWheelCenterOffset = (stage: HTMLDivElement) => {
+  const { top, height } = stage.getBoundingClientRect();
+  const headerSpace = Number.parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+  return top + height / 2 - (window.innerHeight + headerSpace) / 2;
+};
+
+const centerWheel = (stage: HTMLDivElement) => {
+  window.scrollBy({ top: getWheelCenterOffset(stage), behavior: 'instant' });
+};
 
 // A single turn interpolates the ring (0) into the drum (1 onward).
 // The original ring and drum motion is based on Works Wheel by Crafter UI.
@@ -119,13 +130,14 @@ const drawWheel = (drum: HTMLDivElement, cards: (HTMLDivElement | null)[], count
     if (!card) continue;
 
     const offset = index - drumPosition;
-    const angle = offset * 40;
+    // Bring the next project into view from below as the scroll advances.
+    const angle = -offset * 40;
     const bow = -bowRadius * (1 - Math.cos(angle * Math.PI / 180));
     const depthOpacity = clamp((1.75 - Math.abs(offset)) / 0.4, 0, 1);
     const opacity = 1 - (1 - depthOpacity) * clamp((morph - 0.35) / 0.43, 0, 1);
 
     card.style.transform = `translate(-50%, -50%) translateX(${morph * bow}px)
-      rotateZ(${ring * offset * (360 / count)}deg) translateY(${-ring * ringRadius}px)
+      rotateZ(${ring * offset * (360 / count)}deg) translateY(${ring * ringRadius}px)
       rotateX(${morph * angle}deg) translateZ(${morph * drumRadius}px)
       scale(${ringScale * ring + morph})`;
     card.style.opacity = String(opacity);
@@ -136,7 +148,6 @@ const drawWheel = (drum: HTMLDivElement, cards: (HTMLDivElement | null)[], count
 
 export const WorksWheel = ({ items, labels, handleRef }: WorksWheelProps) => {
   const prefersReducedMotion = usePrefersReducedMotion();
-  const wheelRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const drumRef = useRef<HTMLDivElement>(null);
   const cards = useRef<(HTMLDivElement | null)[]>([]);
@@ -167,17 +178,35 @@ export const WorksWheel = ({ items, labels, handleRef }: WorksWheelProps) => {
       draw();
     });
     let frame = 0;
+    let alignmentFrame = 0;
+    let entrance: { from: number; startedAt: number } | undefined;
 
-    const animate = () => {
+    const cancelAlignment = () => {
+      cancelAnimationFrame(alignmentFrame);
+      alignmentFrame = 0;
+    };
+
+    const animate = (timestamp: number) => {
       frame = 0;
       const gap = target.current - turn.current;
-      turn.current = Math.abs(gap) < 0.002 ? target.current : turn.current + gap * 0.15;
+      if (target.current === 1 && turn.current < 1) {
+        entrance ??= { from: turn.current, startedAt: timestamp };
+        const distance = 1 - entrance.from;
+        const progress = Math.min((timestamp - entrance.startedAt) / (overviewEntranceDuration * distance), 1);
+        const easedProgress = progress * progress * (3 - 2 * progress);
+        turn.current = entrance.from + distance * easedProgress;
+      } else {
+        turn.current = Math.abs(gap) < 0.002 ? target.current : turn.current + gap * 0.15;
+      }
       draw();
       if (turn.current !== target.current) frame = requestAnimationFrame(animate);
     };
 
     motion.current = (position, behavior) => {
-      target.current = clamp(position, 0, count);
+      cancelAlignment();
+      const next = clamp(position, 0, count);
+      if (next !== target.current || behavior === 'drag') entrance = undefined;
+      target.current = next;
 
       if (behavior === 'drag') {
         cancelAnimationFrame(frame);
@@ -192,6 +221,35 @@ export const WorksWheel = ({ items, labels, handleRef }: WorksWheelProps) => {
     let wheelDistance = 0;
     let lastWheelTime = -Infinity;
     let wheelPosition = target.current;
+    let consumedWheelDirection = 0;
+
+    const advance = (next: number) => {
+      setSelected(next - 1);
+      motion.current?.(next);
+      wheelPosition = next;
+    };
+
+    const alignAndAdvance = (offset: number, next: number) => {
+      const from = window.scrollY;
+      const duration = clamp(Math.abs(offset) * 1.25, 220, 420);
+      let startedAt: number | undefined;
+
+      const align = (timestamp: number) => {
+        startedAt ??= timestamp;
+        const progress = Math.min((timestamp - startedAt) / duration, 1);
+        if (progress === 1) {
+          centerWheel(stage);
+          advance(next);
+          return;
+        }
+
+        const easedProgress = progress * progress * (3 - 2 * progress);
+        window.scrollTo({ top: from + offset * easedProgress, behavior: 'instant' });
+        alignmentFrame = requestAnimationFrame(align);
+      };
+
+      alignmentFrame = requestAnimationFrame(align);
+    };
 
     const onWheel = (event: WheelEvent) => {
       // Some browsers report deltas differently depending on when deltaMode is read.
@@ -200,7 +258,26 @@ export const WorksWheel = ({ items, labels, handleRef }: WorksWheelProps) => {
       if (event.ctrlKey || event.defaultPrevented || !event.cancelable || drag.current?.axis) return;
       if (deltaY === 0 || Math.abs(deltaY) < Math.abs(deltaX)) return;
 
+      const { left, width, height } = stage.getBoundingClientRect();
+      const halfZoneWidth = Math.min(width / 2, Math.max(width * 0.23, height * 0.54));
+      if (!event.composedPath().includes(stage) || Math.abs(event.clientX - (left + width / 2)) > halfZoneWidth) {
+        cancelAlignment();
+        consumedWheelDirection = 0;
+        wheelDistance = 0;
+        return;
+      }
+
       const direction = Math.sign(deltaY);
+      const enteringFirstProject = target.current === 1 && turn.current < 1;
+      // Keep the first project selected while the entrance and the gesture settle.
+      if (consumedWheelDirection === direction && (alignmentFrame || enteringFirstProject || timeStamp - lastWheelTime <= wheelGesturePause)) {
+        event.preventDefault();
+        lastWheelTime = timeStamp;
+        return;
+      }
+      cancelAlignment();
+      consumedWheelDirection = 0;
+
       const position = Math.round(target.current);
       const next = clamp(position + direction, 0, count);
       if (next === position) {
@@ -215,30 +292,38 @@ export const WorksWheel = ({ items, labels, handleRef }: WorksWheelProps) => {
       lastWheelTime = timeStamp;
       wheelPosition = target.current;
 
-      const unit = mode === WheelEvent.DOM_DELTA_LINE ? 16 : mode === WheelEvent.DOM_DELTA_PAGE ? stage.clientHeight : 1;
+      const unit = mode === WheelEvent.DOM_DELTA_LINE ? 16 : mode === WheelEvent.DOM_DELTA_PAGE ? window.innerHeight : 1;
       wheelDistance += deltaY * unit;
       if (Math.abs(wheelDistance) < wheelStepDistance) return;
 
-      setSelected(next - 1);
-      motion.current?.(next);
-      wheelPosition = next;
       wheelDistance = 0;
+      const offset = getWheelCenterOffset(stage);
+      const needsAlignment = Math.abs(offset) > 1;
+      if (position === 0 || needsAlignment) consumedWheelDirection = direction;
+
+      if (needsAlignment) {
+        alignAndAdvance(offset, next);
+      } else {
+        advance(next);
+      }
     };
 
     draw();
     resize.observe(stage);
-    stage.addEventListener('wheel', onWheel, { passive: false });
+    window.addEventListener('wheel', onWheel, { passive: false });
 
     return () => {
       cancelAnimationFrame(frame);
+      cancelAlignment();
       resize.disconnect();
-      stage.removeEventListener('wheel', onWheel);
+      window.removeEventListener('wheel', onWheel);
       motion.current = null;
     };
   }, [count, prefersReducedMotion]);
 
   const goTo = (index: number) => {
     const next = clamp(index, -1, count - 1);
+    if (stageRef.current) centerWheel(stageRef.current);
     setSelected(next);
     motion.current?.(next + 1);
   };
@@ -255,7 +340,6 @@ export const WorksWheel = ({ items, labels, handleRef }: WorksWheelProps) => {
         return;
       }
 
-      wheelRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
       goTo(index);
       if (focusWheel) stageRef.current?.focus({ preventScroll: true });
     },
@@ -338,7 +422,7 @@ export const WorksWheel = ({ items, labels, handleRef }: WorksWheelProps) => {
   }
 
   return (
-    <div className="works-wheel" ref={wheelRef}>
+    <div className="works-wheel">
       <div
         className="works-wheel-stage"
         ref={stageRef}
@@ -381,6 +465,7 @@ export const WorksWheel = ({ items, labels, handleRef }: WorksWheelProps) => {
             if (event.pointerType === 'touch' && y >= x) return;
             const axis = x > y ? 'x' : 'y';
             if ((axis === 'x' ? x : y) < 12) return;
+            centerWheel(event.currentTarget);
             start.axis = axis;
             start.origin = turn.current;
             suppressClick.current = true;

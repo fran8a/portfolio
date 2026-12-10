@@ -1,3 +1,7 @@
+#projects:has(> .works-wheel) {
+  scroll-margin-top: 0;
+}
+
 .works-wheel {
   position: relative;
   min-height: 100svh;
@@ -6,7 +10,7 @@
 
 .works-wheel-stage {
   position: relative;
-  height: clamp(23rem, 64svh, 39rem);
+  height: calc(100dvh - var(--site-header-height));
   overflow: clip;
   isolation: isolate;
   cursor: grab;
@@ -119,6 +123,7 @@ button.works-wheel-cover {
   gap: 0.5rem;
   text-align: center;
   opacity: calc(1 - var(--wheel-morph, 0));
+  overflow-anchor: none;
   pointer-events: none;
 }
 
@@ -186,10 +191,6 @@ button.works-wheel-cover {
 @media (min-width: 56rem) {
   .works-wheel {
     min-height: calc(100svh - var(--site-header-height));
-  }
-
-  .works-wheel-stage {
-    height: calc(100svh - var(--site-header-height));
   }
 
   .works-wheel-sidebar {

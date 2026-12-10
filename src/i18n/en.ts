@@ -16,7 +16,7 @@ export const en: Translations = {
     version: 'v1.0.2 // ARCHITECTURAL PULSE',
     title: 'Francisco Ochoa Rodríguez',
     portraitAlt: 'Portrait of Francisco Ochoa Rodríguez',
-    subtitle: 'Full Stack Developer',
+    subtitle: 'Systems Engineer',
     work: 'I currently work for the City of Córdoba.',
     availability: 'I’m open to discussing new opportunities.',
     bio: 'I build web and mobile applications for tasks such as issuing citations offline and registering drivers and vehicles online.',

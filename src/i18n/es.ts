@@ -14,7 +14,7 @@ export const es = {
     version: 'v1.0.2 // ARCHITECTURAL PULSE',
     title: 'Francisco Ochoa Rodríguez',
     portraitAlt: 'Retrato de Francisco Ochoa Rodríguez',
-    subtitle: 'Desarrollador Full Stack',
+    subtitle: 'Ingeniero en Sistemas',
     work: 'Actualmente trabajo en la Municipalidad de Córdoba.',
     availability: 'Estoy abierto a conversar sobre nuevas oportunidades.',
     bio: 'Desarrollo aplicaciones web y móviles para tareas como labrar actas sin conexión y registrar conductores y vehículos en línea.',
